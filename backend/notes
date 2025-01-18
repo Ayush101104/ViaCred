@@ -1,9 +1,9 @@
 endpoints
 
-/user: post -   create users
-/navdata: get - timeseries
+/user: post -   create users [x]
+/navdata: get - timeseries [x]
 /invest/<amt>: put - invest in the pool
 /withdraw/<shares>: get - withdraw from the pool
 /borrow/<amt>: get - borrow from the pool
-/transactions/<user_id>
+/transactions/<user_id> [x]
 /pool: get - current pool, no. of people invested, nav, borrowed
