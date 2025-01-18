@@ -1,7 +1,7 @@
 from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy import Integer, String, ForeignKey, DateTime, DECIMAL, Text, Boolean
 from sqlalchemy.orm import relationship, Mapped, mapped_column
-from database import Base
+from .database import Base
 
 class Nav(Base):
     __tablename__               = 'nav'
@@ -52,8 +52,9 @@ class Investor(User):
     status: Mapped[str]             = mapped_column(String(20), nullable=False, server_default="active")
     created_at                      = mapped_column(DateTime, nullable=False, server_default="CURRENT_TIMESTAMP")
     updated_at                      = mapped_column(DateTime, nullable=False, server_default="CURRENT_TIMESTAMP", onupdate="CURRENT_TIMESTAMP")
+    __mapper_args__ = {"polymorphic_identity": "investor"}
 
-    user: Mapped["User"] = relationship(back_populates="pools")
+    user: Mapped["User"] = relationship(back_populates="User")
 
 class Transaction(Base):
     __tablename__                   = "transaction"
@@ -71,7 +72,8 @@ class Transaction(Base):
 class Borrower(User):
     __tablename__                   = "borrower"
 
-    id: Mapped[int]        = mapped_column(Integer, primary_key=True, index=True)
+    id: Mapped[int]            = mapped_column(Integer, ForeignKey("user.id"), primary_key=True, nullable=False)
+    # id: Mapped[int]        = mapped_column(Integer, primary_key=True, index=True)
     #loan_id: Mapped[int]            = mapped_column(Integer) # = Column(Integer, ForeignKey("loans.loan_id"), nullable=False)  # Assuming you have a "loans" table
     principal: Mapped[float]  = mapped_column(DECIMAL(20, 4), nullable=False)
     interest_rate: Mapped[float]    = mapped_column(DECIMAL(5, 4), nullable=False) #per anum
@@ -80,6 +82,8 @@ class Borrower(User):
     #npa: Mapped[bool]               = mapped_column(Boolean, server_default="false")
     #status: Mapped[str]             = mapped_column(String(20), nullable=False, server_default='active')
     paid: Mapped[float]     = mapped_column(DECIMAL(20, 4), nullable=False, server_default='0.0')
+    # user:Mapped["User"] = relationship(back_populates="Borrower")
+    __mapper_args__ = {"polymorphic_identity": "borrower"}
     
     @hybrid_property
     def remaining_balance(self)->float:
