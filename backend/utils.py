@@ -1,4 +1,4 @@
-from database import SessionLocal
+from .database import SessionLocal
 import random
 import uuid
 from fastapi import HTTPException, status

@@ -1,5 +1,7 @@
 import datetime
+
 from pydantic import BaseModel
+from decimal import *
 
 class NavData(BaseModel):
     id:                int
@@ -19,7 +21,7 @@ type NavTimeSeries = list[NavData]
 class Pool(BaseModel):
     name:              str
     amount:            float
-    shares:            int
+    shares:            float
     current_nav:            float
     active_loans: int
     investors: int
@@ -57,6 +59,15 @@ class Borrower(BaseModel):
     owed: float
 
 class newTransaction(BaseModel):
-    user_id: float
+    user_id: int
     amount: float
-    transaction_type: str
+    transaction_type: str #invest , borrow, installment
+class newTransactionBorrow(BaseModel):
+    user_id: int
+    loan_due:datetime.datetime
+    interest_rate:float
+    amount: float
+
+class repayment(BaseModel):
+    user_id: int
+    amount: float
