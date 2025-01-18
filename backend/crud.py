@@ -59,7 +59,7 @@ def readPool(db: Session):
     return schemas.Pool(
         name= db_Pool.name,
         amount=Decimal(db_Pool.amount),
-        shares=db_Pool.shares,
+        # shares=db_Pool.shares,
         current_nav=db_Pool.current_nav,
         active_loans=active_loans,
         investors= investors,
@@ -94,7 +94,7 @@ def createBorrower(db: Session, name: str):
 def createRepayment(db: Session, repayment: schemas.repayment):
     # paid inc, pool(borrow--), 
     # [nav + (nav%)]
-    repay = Decimal(repayment.amount).quantize(Decimal('0.0001'), rounding=ROUND_UP)
+    repay = Decimal(repayment.amount)
     print('djfdskfndjnfkdafkjadbfkadsbfkbasjfka', repay)
     db_Borrow = db.query(models.Borrower).where(models.Borrower.id == repayment.user_id).one()
     print('fsadasfdsgfsfdgadsgadsgas',db_Borrow)
@@ -106,17 +106,21 @@ def createRepayment(db: Session, repayment: schemas.repayment):
     prev_amt = db_Pool.amount
     previous_nav = db_Pool.current_nav
 
-    time = (db_Borrow.last_payment_date - datetime.now()).days
-    repayment_interest = (db_Borrow.interest_rate/365) * time 
-    principalAmt = repay -  repayment_interest
+    # time = (datetime.now()-db_Borrow.last_payment_date).days
+    time =30
+    print("current time",time)
+    repayment_interest = (db_Borrow.interest_rate/365) * 365 
+    interestAmount = db_Borrow.principal*repayment_interest/100
+    principalAmt = repay - interestAmount  
+    print("principal amount",principalAmt)
 
     db_Pool.borrowed-= principalAmt
-    # db_Pool.amount+= repayment_interest
-    db_Pool.amount+= Decimal(repayment_interest).quantize(Decimal('0.0001'), rounding=ROUND_UP)
+    db_Pool.amount+= interestAmount
 
     updated_amt = db_Pool.amount
 
-    percent_change = ((updated_amt - prev_amt)/ prev_amt)*100
+    percent_change = ((updated_amt-prev_amt)/ updated_amt)*100
+    print("percent change is ",percent_change,"amount in shares",db_Pool.amount)
     db_Pool.current_nav = (previous_nav + previous_nav*percent_change) 
     try:
         db.commit()
