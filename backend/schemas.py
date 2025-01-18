@@ -21,7 +21,6 @@ type NavTimeSeries = list[NavData]
 class Pool(BaseModel):
     name:              str
     amount:            float
-    shares:            float
     current_nav:            float
     active_loans: int
     investors: int

@@ -48,7 +48,7 @@ class Investor(User):
     
     id: Mapped[int]            = mapped_column(Integer, ForeignKey("user.id"), primary_key=True, nullable=False)
     invested: Mapped[float]   = mapped_column(DECIMAL, nullable=False, server_default='0.0')
-    shares: Mapped[int]  = mapped_column(Integer, nullable=False, server_default=0)
+    shares: Mapped[int]  = mapped_column(Integer, nullable=False, server_default='0')
     invested_at_nav: Mapped[float]  = mapped_column(DECIMAL, nullable=False)
     status: Mapped[str]             = mapped_column(String(20), nullable=False, server_default="active")
     __mapper_args__ = {"polymorphic_identity": "investor"}

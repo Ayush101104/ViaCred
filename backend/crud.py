@@ -59,7 +59,6 @@ def readPool(db: Session):
     return schemas.Pool(
         name= db_Pool.name,
         amount=Decimal(db_Pool.amount),
-        shares=db_Pool.shares,
         current_nav=db_Pool.current_nav,
         active_loans=active_loans,
         investors= investors,
