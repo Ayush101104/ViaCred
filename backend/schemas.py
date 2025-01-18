@@ -34,6 +34,7 @@ class Investor(BaseModel):
     last_investment_date:   datetime.datetime
 
 class Transaction(BaseModel):
+    user_id: int
     transaction_type:       str
     amount:                 float
     transaction_date:       datetime.datetime
